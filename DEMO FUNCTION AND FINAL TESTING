@@ -1,0 +1,21 @@
+ cout << "Enter a hexadecimal number: ";
+            cin >> hexNum;
+            cout << "Decimal representation: " << hexadecimalToDecimal(hexNum) << endl;
+        }
+        else if (choice == 4) {
+            int dec;
+            cout << "Enter a decimal number: ";
+            cin >> dec;
+            cout << "Hexadecimal representation: " << decimalToHexadecimal(dec) << endl;
+        }
+        else if (choice == 5) {
+            demo();
+        }
+        else if (choice == 6) {
+            cout << "Exiting the program." << endl;
+            break;
+        }
+        else {
+            cout << "Invalid choice. Please enter 1-6." << endl;
+        }
+    }
