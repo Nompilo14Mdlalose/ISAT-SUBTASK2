@@ -1,0 +1,74 @@
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <cmath>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// FUNCTION 1: Convert Decimal to Binary
+string decimalToBinary(int num) {
+    if (num == 0)
+        return "0";
+
+    string binary = "";
+    while (num > 0) {
+        int remainder = num % 2;
+        binary = to_string(remainder) + binary;
+        num = num / 2;
+    }
+    return binary;
+}
+
+// FUNCTION 2: Convert Binary to Decimal
+int binaryToDecimal(string binaryStr) {
+    int decimal = 0;
+    int power = 0;
+    // Read from right to left
+    reverse(binaryStr.begin(), binaryStr.end());
+
+    for (char digit : binaryStr) {
+        int bit = digit - '0'; // convert char '0'/'1' to int 0/1
+        decimal += bit * pow(2, power);
+        power++;
+    }
+    return decimal;
+}
+
+// FUNCTION 3: Convert Decimal to Hexadecimal
+string decimalToHexadecimal(int num) {
+    if (num == 0)
+        return "0";
+
+    string hexChars = "0123456789ABCDEF";
+    string hexNum = "";
+    while (num > 0) {
+        int remainder = num % 16;
+        hexNum = hexChars[remainder] + hexNum;
+        num = num / 16;
+    }
+    return hexNum;
+}
+
+// FUNCTION 4: Convert Hexadecimal to Decimal
+int hexadecimalToDecimal(string hexStr) {
+    // Convert to uppercase first
+    transform(hexStr.begin(), hexStr.end(), hexStr.begin(), ::toupper);
+
+    string hexChars = "0123456789ABCDEF";
+    int decimal = 0;
+    int power = 0;
+    // Read from right to left
+    reverse(hexStr.begin(), hexStr.end());
+
+    for (char digit : hexStr) {
+        int index = hexChars.find(digit);
+        decimal += index * pow(16, power);
+        power++;
+    }
+    return decimal;
+}
+
+// FUNCTION 5: DEMO - Generate random number and convert to binary
+void demo() {
+    srand(time(0)); // seed random
