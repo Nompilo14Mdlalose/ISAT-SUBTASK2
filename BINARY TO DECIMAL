@@ -1,0 +1,22 @@
+/ FUNCTION 5: DEMO - Generate random number and convert to binary
+void demo() {
+    srand(time(0)); // seed random
+    int randomNum = rand() % 100; // generates 0 to 99
+    cout << "Generated random integer: " << randomNum << endl;
+    cout << "Binary representation: " << decimalToBinary(randomNum) << endl;
+}
+
+// MAIN MENU
+int main() {
+    int choice;
+
+    while (true) {
+        cout << "\nConversion Menu:" << endl;
+        cout << "1. Convert Decimal to Binary" << endl;
+        cout << "2. Convert Binary to Decimal" << endl;
+        cout << "3. Convert Hexadecimal to Decimal" << endl;
+        cout << "4. Convert Decimal to Hexadecimal" << endl;
+        cout << "5. Demo (Generate and convert random integers to binary)" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice (1-6): ";
+        cin >> choice;
