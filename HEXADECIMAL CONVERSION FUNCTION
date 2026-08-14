@@ -1,0 +1,18 @@
+FUNCTION 4: Convert Hexadecimal to Decimal
+int hexadecimalToDecimal(string hexStr) {
+    // Convert to uppercase first
+    transform(hexStr.begin(), hexStr.end(), hexStr.begin(), ::toupper);
+
+    string hexChars = "0123456789ABCDEF";
+    int decimal = 0;
+    int power = 0;
+    // Read from right to left
+    reverse(hexStr.begin(), hexStr.end());
+
+    for (char digit : hexStr) {
+        int index = hexChars.find(digit);
+        decimal += index * pow(16, power);
+        power++;
+    }
+    return decimal;
+}
